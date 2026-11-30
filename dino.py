@@ -41,7 +41,7 @@ def load_image(filename):
 # Rev
 rev_image = load_image("miss_rev.png")
 
-rev_height = 85
+rev_height = 75
 rev_width = int(
     rev_image.get_width() * rev_height / rev_image.get_height()
 )
@@ -55,7 +55,7 @@ rev_image = pygame.transform.scale(
 ground_image = load_image("running_bevo.png")
 air_image = load_image("jumping_bevo.png")
 
-ground_height = 75
+ground_height = 65
 ground_width = int(
     ground_image.get_width() * ground_height / ground_image.get_height()
 )
@@ -64,7 +64,7 @@ ground_image = pygame.transform.scale(
     ground_image, (ground_width, ground_height)
 )
 
-air_height = 65
+air_height = 55
 air_width = int(
     air_image.get_width() * air_height / air_image.get_height()
 )
@@ -100,10 +100,10 @@ backgrounds = scaled_backgrounds
 
 FLOOR_Y = HEIGHT - 100
 
-BASE_SPEED = 350
+BASE_SPEED = 400
 MAX_SPEED = BASE_SPEED * 2
 
-GRAVITY = 2200
+GRAVITY = 2000
 JUMP_STRENGTH = -850
 
 PAST_GAMES_FILE = "past_games.txt"
@@ -214,7 +214,6 @@ class Rev:
     def get_bounding_rect(self):
 
         rect = self.image.get_bounding_rect()
-    
         rect.x += int(self.x)
         rect.x -= 20
         rect.y += int(self.y) -5
@@ -248,7 +247,7 @@ class Obstacle:
 
             self.y = random.randint(
                 FLOOR_Y - 190,
-                FLOOR_Y - 130
+                FLOOR_Y - 150
             )
 
     def update(self, speed, dt):
@@ -258,9 +257,11 @@ class Obstacle:
     def get_bounding_rect(self):
 
         rect = self.image.get_bounding_rect()
+        rect.scale_by_ip(1, 0.9)
+        pygame.display.flip()
 
         rect.x += int(self.x)
-        rect.y += int(self.y)
+        rect.y += int(self.y) + 0.1
 
         return rect
 
@@ -348,6 +349,7 @@ def draw_button(surface, rect, text):
     )
 
     button_text = font.render(text, True, WHITE)
+    button_text = pygame.transform.scale_by(button_text, 0.5)
 
     surface.blit(
         button_text,
@@ -379,7 +381,7 @@ def draw_start_screen():
     for i, line in enumerate(instructions):
 
         text = font.render(line, True, BLACK)
-
+        text = pygame.transform.scale_by(text, 0.8)
         screen.blit(
             text,
             text.get_rect(
@@ -394,7 +396,6 @@ def draw_start_screen():
         True,
         BLACK
     )
-
     screen.blit(
         start_text,
         start_text.get_rect(
@@ -516,6 +517,7 @@ def draw_death_screen():
         True,
         WHITE
     )
+    restart_text = pygame.transform.scale_by(restart_text, 0.9)
 
     screen.blit(
         restart_text,
@@ -653,6 +655,8 @@ while running:
         # -------------------- COLLISION DETECTION --------------------
 
         rev_rect = rev.get_bounding_rect()
+
+        rev_rect = rev_rect.scale_by(0.8)
 
         for obstacle in obstacles:
 
