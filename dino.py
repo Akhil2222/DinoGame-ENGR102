@@ -680,13 +680,6 @@ while running:
 
         draw_background(screen)
 
-        pygame.draw.line(
-            screen,
-            BLACK,
-            (0, FLOOR_Y),
-            (WIDTH, FLOOR_Y),
-            3
-        )
 
         rev.draw(screen)
 
