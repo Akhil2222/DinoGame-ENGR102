@@ -1,3 +1,16 @@
+# By submitting this assignment, I agree to the following:
+# "Aggies do not lie, cheat, or steal, or tolerate those who do."
+# "I have not given or received any unauthorized aid on this assignment."
+#
+# Names: Akhil Yadavalli
+#        Rohan Kishore
+#        Samarth Mathur
+#        Nolan Vo
+# Section: 210
+# Assignment: Lab 13 - Team
+# Date: 29 NOV 2026
+
+
 import pygame
 import random
 import os
