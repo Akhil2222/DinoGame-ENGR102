@@ -262,7 +262,6 @@ class Obstacle:
 
         rect.x += int(self.x)
         rect.y += int(self.y) + 0.2
-        pygame.draw.rect(screen, BLACK, rect)
 
         return rect
 
