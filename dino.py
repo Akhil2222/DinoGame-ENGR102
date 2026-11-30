@@ -257,11 +257,12 @@ class Obstacle:
     def get_bounding_rect(self):
 
         rect = self.image.get_bounding_rect()
-        rect.scale_by_ip(1, 0.9)
+        rect.scale_by_ip(0.9, 0.9)
         pygame.display.flip()
 
         rect.x += int(self.x)
-        rect.y += int(self.y) + 0.1
+        rect.y += int(self.y) + 0.2
+        pygame.draw.rect(screen, BLACK, rect)
 
         return rect
 
