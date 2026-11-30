@@ -1,4 +1,3 @@
-
 import pygame
 import random
 import os
@@ -215,9 +214,10 @@ class Rev:
     def get_bounding_rect(self):
 
         rect = self.image.get_bounding_rect()
-
+    
         rect.x += int(self.x)
-        rect.y += int(self.y)
+        rect.x -= 20
+        rect.y += int(self.y) -5
 
         return rect
 
@@ -570,8 +570,8 @@ while running:
                 elif game_state == "dead":
 
                     reset_game()
-                    game_state = "playing"
-                    rev.jump()
+                    game_state = "start"
+                    #rev.jump()
 
         if event.type == pygame.MOUSEBUTTONDOWN:
 
@@ -715,6 +715,4 @@ while running:
 # -------------------- QUIT --------------------
 
 pygame.quit()
-
-
 
